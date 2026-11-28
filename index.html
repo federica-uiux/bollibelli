@@ -407,9 +407,10 @@ document.querySelectorAll("[data-art]").forEach(el=>{const z=+el.dataset.art;el.
 // value in centesimi per evitare errori di arrotondamento
 const STAMPS = [
   ["20lire","20 lire",1],["25lire","25 lire",1],["30lire","30 lire",2],["50lire","50 lire",3],
-  ["0.05","€0,05",5],["0.10","€0,10",10],["0.15","€0,15",15],["0.25","€0,25",25],
-  ["500lire","500 lire",26],["750lire","750 lire",39],["0.41","€0,41",41],["800lire","800 lire",41],
-  ["850lire","850 lire",44],["0.45","€0,45",45],["0.60","€0,60",60],["0.70","€0,70",70],["0.75","€0,75",75]
+  ["0.05","€0,05",5],["90lire","90 lire",5],["120lire","120 lire",6],["0.10","€0,10",10],["0.15","€0,15",15],
+  ["400lire","400 lire",21],["0.23","€0,23",23],["0.25","€0,25",25],["500lire","500 lire",26],["550lire","550 lire",28],
+  ["700lire","700 lire",36],["750lire","750 lire",39],["0.41","€0,41",41],["800lire","800 lire",41],
+  ["850lire","850 lire",44],["0.45","€0,45",45],["0.60","€0,60",60],["0.70","€0,70",70],["0.75","€0,75",75],["0.95","€0,95",95]
 ].map(([code,name,cents])=>({code,name,cents,service:"Posta Ordinaria",weight:"integrativo",lire:/lire/.test(code)}))
 .concat([
   {code:"B",name:"B",cents:130,service:"Posta Ordinaria",weight:"fino a 20g",zone:0},
@@ -665,7 +666,7 @@ function parseSegment(seg){
     const code=zone?`B${zone}${heavy?"-50g":""}`:(heavy?"B50g":"B");
     const st=STAMPS.find(x=>x.code===code);return st?{stamp:st,qty}:null;
   }
-  const lire=/\blir[ae]\b|\bl\.?\s*$/.test(s), cent=/\bcent(esimi|esimo|s)?\b|\bc\b/.test(s), eur=/\beuro\b/.test(s);
+  const lire=/\blir[ae]\b|\bl\.?\s*$|\bl\.?\s*\d/.test(s), cent=/\bcent(esimi|esimo|s)?\b|\bc\b/.test(s), eur=/\beuro\b/.test(s);
   const nums=[...s.matchAll(/\d+(?:\.\d+)?/g)].map(m=>m[0]);
   if(!nums.length)return null;
   let qty=1,val;
